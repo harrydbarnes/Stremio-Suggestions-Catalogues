@@ -8,7 +8,7 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
     <style>
         :root {
-            /* Material 3 Color Tokens (approximate based on a Deep Purple seed) */
+            /* M3 Color Tokens (Deep Purple) */
             --md-sys-color-primary: #6750A4;
             --md-sys-color-on-primary: #FFFFFF;
             --md-sys-color-primary-container: #EADDFF;
@@ -26,23 +26,42 @@
 
             --md-sys-color-error: #B3261E;
             --md-sys-color-on-error: #FFFFFF;
+            --md-sys-color-error-container: #F9DEDC;
+            --md-sys-color-on-error-container: #410E0B;
 
             --md-sys-color-background: #FFFBFE;
             --md-sys-color-on-background: #1C1B1F;
 
-            --md-sys-color-surface: #FFFBFE;
+            --md-sys-color-surface: #FFFBFE; /* Surface */
+            --md-sys-color-surface-container-low: #F7F2FA; /* Use for body background */
+            --md-sys-color-surface-container: #F3EDF7; /* Use for cards */
+            --md-sys-color-surface-container-high: #ECE6F0; /* Use for modals/snackbars */
+
             --md-sys-color-on-surface: #1C1B1F;
-            --md-sys-color-surface-variant: #E7E0EC;
             --md-sys-color-on-surface-variant: #49454F;
             --md-sys-color-outline: #79747E;
+            --md-sys-color-outline-variant: #CAC4D0;
 
             /* Elevation & Shape */
             --md-sys-shape-corner-extra-large: 28px;
             --md-sys-shape-corner-large: 16px;
             --md-sys-shape-corner-medium: 12px;
             --md-sys-shape-corner-small: 8px;
+            --md-sys-shape-corner-full: 9999px;
+
             --md-sys-elevation-1: 0 1px 2px rgba(0,0,0,0.3), 0 1px 3px 1px rgba(0,0,0,0.15);
             --md-sys-elevation-2: 0 1px 2px rgba(0,0,0,0.3), 0 2px 6px 2px rgba(0,0,0,0.15);
+            --md-sys-elevation-3: 0 1px 3px 0 rgba(0,0,0,0.3), 0 4px 8px 3px rgba(0,0,0,0.15);
+
+            /* Typography Scale */
+            --md-sys-typescale-display-large: 400 57px/64px 'Roboto', sans-serif;
+            --md-sys-typescale-headline-large: 400 32px/40px 'Roboto', sans-serif;
+            --md-sys-typescale-headline-small: 400 24px/32px 'Roboto', sans-serif;
+            --md-sys-typescale-title-medium: 500 16px/24px 'Roboto', sans-serif; /* Subtitle */
+            --md-sys-typescale-body-large: 400 16px/24px 'Roboto', sans-serif;
+            --md-sys-typescale-body-medium: 400 14px/20px 'Roboto', sans-serif;
+            --md-sys-typescale-label-large: 500 14px/20px 'Roboto', sans-serif; /* Button Text */
+            --md-sys-typescale-label-small: 500 11px/16px 'Roboto', sans-serif;
         }
 
         @media (prefers-color-scheme: dark) {
@@ -54,23 +73,39 @@
 
                 --md-sys-color-secondary: #CCC2DC;
                 --md-sys-color-on-secondary: #332D41;
+                --md-sys-color-secondary-container: #4A4458;
+                --md-sys-color-on-secondary-container: #E8DEF8;
+
+                --md-sys-color-tertiary: #EFB8C8;
+                --md-sys-color-on-tertiary: #492532;
+                --md-sys-color-tertiary-container: #633B48;
+                --md-sys-color-on-tertiary-container: #FFD8E4;
+
+                --md-sys-color-error: #F2B8B5;
+                --md-sys-color-on-error: #601410;
+                --md-sys-color-error-container: #8C1D18;
+                --md-sys-color-on-error-container: #F9DEDC;
 
                 --md-sys-color-background: #1C1B1F;
                 --md-sys-color-on-background: #E6E1E5;
 
                 --md-sys-color-surface: #1C1B1F;
+                --md-sys-color-surface-container-low: #1C1B1F;
+                --md-sys-color-surface-container: #211F26; /* Slightly lighter card */
+                --md-sys-color-surface-container-high: #2B2930;
+
                 --md-sys-color-on-surface: #E6E1E5;
-                --md-sys-color-surface-variant: #49454F;
                 --md-sys-color-on-surface-variant: #CAC4D0;
                 --md-sys-color-outline: #938F99;
+                --md-sys-color-outline-variant: #49454F;
             }
         }
 
-        * { box-sizing: border-box; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
         body {
-            font-family: 'Roboto', sans-serif;
-            background-color: var(--md-sys-color-background);
+            font: var(--md-sys-typescale-body-large);
+            background-color: var(--md-sys-color-surface-container-low);
             color: var(--md-sys-color-on-background);
             margin: 0;
             padding: 0;
@@ -83,7 +118,7 @@
         .app-container {
             width: 100%;
             max-width: 600px;
-            padding: 24px;
+            padding: 24px; /* increased from 16 to create more space */
             display: flex;
             flex-direction: column;
             gap: 24px;
@@ -91,46 +126,44 @@
 
         header {
             text-align: center;
-            margin-bottom: 16px;
+            margin-bottom: 32px; /* Increased separation */
         }
 
         h1 {
-            font-size: 2.5rem; /* Display Large */
-            font-weight: 400;
+            font: var(--md-sys-typescale-display-large); /* Expressive typography */
             margin: 0;
             color: var(--md-sys-color-on-surface);
-            line-height: 3rem;
+            line-height: 1.1; /* Tighter leading for display */
         }
 
         p.subtitle {
-            font-size: 1rem; /* Body Large */
+            font: var(--md-sys-typescale-title-medium);
             color: var(--md-sys-color-on-surface-variant);
-            margin: 8px 0 0 0;
-            line-height: 1.5rem;
+            margin: 16px 0 0 0;
         }
 
-        /* Text Field (Outlined) */
+        /* --- Components: Text Field (Outlined) --- */
         .md-field {
             position: relative;
             margin-bottom: 8px;
         }
 
-        .md-field input, .md-field select {
+        .md-field input {
             width: 100%;
             padding: 16px;
             background: transparent;
             border: 1px solid var(--md-sys-color-outline);
-            border-radius: 4px; /* Small corner per M3 spec for fields */
+            border-radius: 4px; /* Small per spec */
             color: var(--md-sys-color-on-surface);
-            font-size: 1rem;
+            font: var(--md-sys-typescale-body-large);
             outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
-            font-family: inherit;
         }
 
-        .md-field input:focus, .md-field select:focus {
+        .md-field input:focus {
             border-color: var(--md-sys-color-primary);
-            box-shadow: 0 0 0 1px var(--md-sys-color-primary); /* Focus ring */
+            border-width: 2px;
+            padding: 15px; /* Adjust padding to account for thicker border */
         }
 
         .md-field label {
@@ -138,24 +171,27 @@
             left: 12px;
             top: 50%;
             transform: translateY(-50%);
-            background-color: var(--md-sys-color-background);
+            background-color: var(--md-sys-color-surface-container); /* Match card bg */
             padding: 0 4px;
             color: var(--md-sys-color-on-surface-variant);
-            font-size: 1rem;
-            transition: all 0.2s ease-out;
+            font: var(--md-sys-typescale-body-large);
+            transition: all 0.2s cubic-bezier(0.2, 0, 0, 1); /* Standard easing */
             pointer-events: none;
         }
 
+        /* Fix label background when field is not in a card */
+        section > .md-field label {
+            background-color: var(--md-sys-color-surface-container-low);
+        }
+
         .md-field input:focus + label,
-        .md-field input:not(:placeholder-shown) + label,
-        .md-field select:focus + label,
-        .md-field select:not([value=""]) + label {
+        .md-field input:not(:placeholder-shown) + label {
             top: 0;
-            font-size: 0.75rem; /* Label Small */
+            font: var(--md-sys-typescale-label-small);
             color: var(--md-sys-color-primary);
         }
 
-        /* Card Style for Catalogs List */
+        /* --- Components: Card --- */
         .catalog-list {
             display: flex;
             flex-direction: column;
@@ -163,137 +199,239 @@
         }
 
         .catalog-item {
-            background-color: var(--md-sys-color-surface); /* Could also use surface-container-low */
-            border: 1px solid var(--md-sys-color-outline);
+            background-color: var(--md-sys-color-surface-container);
             border-radius: var(--md-sys-shape-corner-medium);
             padding: 16px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 16px;
+            /* Elevation 1 by default for card */
+            box-shadow: var(--md-sys-elevation-1);
             position: relative;
-            /* Animation */
-            animation: slideUpFade 0.3s cubic-bezier(0.2, 0.0, 0, 1.0);
+            overflow: hidden; /* For ripple containment if needed */
+
+            animation: slideUpFade 0.4s cubic-bezier(0.05, 0.7, 0.1, 1.0); /* Decelerated easing */
             transform-origin: top;
         }
 
         @keyframes slideUpFade {
-            from {
-                opacity: 0;
-                transform: translateY(10px) scale(0.98);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            from { opacity: 0; transform: translateY(20px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .catalog-item.removing {
-            animation: collapseFade 0.3s cubic-bezier(0.2, 0.0, 0, 1.0) forwards;
+            animation: collapseFade 0.3s cubic-bezier(0.3, 0.0, 0.8, 0.15) forwards; /* Accelerated easing */
+            pointer-events: none;
         }
 
         @keyframes collapseFade {
-            to {
-                opacity: 0;
-                transform: scale(0.95);
-                margin-top: -100px; /* Hacky collapse */
-                padding: 0;
-                border: 0;
-            }
+            to { opacity: 0; transform: scale(0.9); height: 0; padding: 0; margin: 0; }
         }
 
         .catalog-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
         }
 
-        .catalog-title {
-            font-weight: 500;
-            font-size: 1.1rem;
-            color: var(--md-sys-color-on-surface);
+        /* --- Components: Segmented Button --- */
+        .segmented-btn-group {
+            display: flex;
+            border: 1px solid var(--md-sys-color-outline);
+            border-radius: var(--md-sys-shape-corner-full);
+            overflow: hidden;
+            width: fit-content;
         }
 
-        /* Buttons */
+        .segment-btn {
+            background: transparent;
+            border: none;
+            padding: 10px 16px;
+            font: var(--md-sys-typescale-label-large);
+            color: var(--md-sys-color-on-surface-variant);
+            cursor: pointer;
+            border-right: 1px solid var(--md-sys-color-outline);
+            transition: background-color 0.2s, color 0.2s;
+            position: relative;
+        }
+
+        .segment-btn:last-child {
+            border-right: none;
+        }
+
+        .segment-btn.selected {
+            background-color: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+        }
+
+        .segment-btn.selected::before {
+             content: "check";
+             font-family: "Material Icons Outlined";
+             font-size: 18px;
+             margin-right: 8px;
+             vertical-align: middle;
+        }
+
+        .segment-btn:hover:not(.selected) {
+            background-color: rgba(0, 0, 0, 0.04); /* Hover state layer */
+        }
+
+        /* --- Components: Buttons --- */
         .md-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 10px 24px;
-            border-radius: 100px; /* Full pill shape */
+            height: 40px;
+            padding: 0 24px;
+            border-radius: var(--md-sys-shape-corner-full);
             border: none;
-            font-family: 'Roboto', sans-serif;
-            font-weight: 500;
-            font-size: 0.875rem; /* Label Large */
+            font: var(--md-sys-typescale-label-large);
             cursor: pointer;
-            transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s;
-            text-transform: uppercase; /* Optional, strict M3 uses sentence case usually but keeping stylistic choice */
-            letter-spacing: 0.1px;
+            transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
             gap: 8px;
+            position: relative;
+            overflow: hidden;
         }
 
-        .md-btn:active {
-            transform: scale(0.98);
-        }
+        .md-btn:active { transform: scale(0.98); }
 
         .btn-filled {
             background-color: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
             box-shadow: var(--md-sys-elevation-1);
         }
-
         .btn-filled:hover {
             box-shadow: var(--md-sys-elevation-2);
-            /* Darken slightly or add overlay */
-            filter: brightness(1.05);
+            /* Linear-gradient overly for state layer */
+            background-image: linear-gradient(rgba(255,255,255,0.08), rgba(255,255,255,0.08));
         }
 
         .btn-tonal {
             background-color: var(--md-sys-color-secondary-container);
             color: var(--md-sys-color-on-secondary-container);
         }
-
         .btn-tonal:hover {
-            background-color: var(--md-sys-color-secondary-container); /* Usually needs state layer */
-            filter: brightness(0.95);
+            box-shadow: var(--md-sys-elevation-1);
+            background-image: linear-gradient(rgba(29, 25, 43, 0.08), rgba(29, 25, 43, 0.08));
         }
 
-        .btn-text-error {
+        /* Icon Button */
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            padding: 0;
             background: transparent;
-            color: var(--md-sys-color-error);
-            padding: 8px 16px;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+        .btn-icon:hover {
+            background-color: rgba(28, 27, 31, 0.08); /* On-surface/8% */
+        }
+        .btn-icon.error { color: var(--md-sys-color-error); }
+        .btn-icon.error:hover { background-color: var(--md-sys-color-error-container); } /* Using container as overly */
+
+
+        /* --- Components: Switch --- */
+        .md-switch {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 32px;
         }
 
-        .btn-text-error:hover {
-            background-color: rgba(179, 38, 30, 0.08); /* Error/8% */
+        .md-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
         }
 
-        /* FAB / Large Action */
-        .fab-container {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: -12px;
-        }
-
-        /* Checkbox */
-        .md-checkbox-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+        .slider {
+            position: absolute;
             cursor: pointer;
-            user-select: none;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--md-sys-color-surface-container-high);
+            border: 2px solid var(--md-sys-color-outline);
+            border-radius: 32px; /* Full height */
+            transition: .2s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 6px;
+            bottom: 6px;
+            background-color: var(--md-sys-color-outline);
+            border-radius: 50%;
+            transition: .2s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        /* Checked State */
+        input:checked + .slider {
+            background-color: var(--md-sys-color-primary);
+            border-color: var(--md-sys-color-primary);
+        }
+
+        input:checked + .slider:before {
+            background-color: var(--md-sys-color-on-primary);
+            transform: translateX(20px);
+            width: 24px; /* Handle grows when active per spec */
+            height: 24px;
+            left: 2px; /* Re-center */
+            bottom: 2px;
+        }
+
+        /* Switch Icon (Checkmark) optional in handle, skipping for simplicity */
+
+        .switch-label-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             padding: 8px 0;
         }
 
-        .md-checkbox-wrapper input {
-            accent-color: var(--md-sys-color-primary);
-            width: 20px;
-            height: 20px;
+        /* --- Components: Snackbar --- */
+        #snackbar {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--md-sys-color-on-surface); /* Inverse surface */
+            color: var(--md-sys-color-surface); /* Inverse on-surface */
+            text-align: left;
+            border-radius: 4px; /* Small per spec for snackbar */
+            padding: 14px 16px;
+            position: fixed;
+            z-index: 100;
+            left: 50%;
+            bottom: 120px; /* Clear the install button */
+            transform: translateX(-50%);
+            font: var(--md-sys-typescale-body-medium);
+            box-shadow: var(--md-sys-elevation-3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
+        #snackbar.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 90px; opacity: 0;}
+            to {bottom: 120px; opacity: 1;}
+        }
+        @keyframes fadeout {
+            from {bottom: 120px; opacity: 1;}
+            to {bottom: 90px; opacity: 0;}
+        }
+
+        /* --- Footer / Install --- */
         .install-section {
             position: sticky;
             bottom: 24px;
-            background: var(--md-sys-color-surface-variant); /* distinct background */
+            background: var(--md-sys-color-surface-container-high); /* distinct background */
             padding: 16px;
             border-radius: var(--md-sys-shape-corner-large);
             text-align: center;
@@ -304,19 +442,25 @@
             z-index: 10;
         }
 
-        /* Helper for select dropdown arrow */
-        .select-wrapper {
-            position: relative;
-        }
-        .select-wrapper::after {
-            content: 'arrow_drop_down';
-            font-family: 'Material Icons Outlined';
+        /* Ripple Effect CSS */
+        span.ripple {
             position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 600ms linear;
+            background-color: rgba(255, 255, 255, 0.3); /* Default light ripple */
             pointer-events: none;
-            color: var(--md-sys-color-on-surface-variant);
+        }
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Dark ripple for light surfaces */
+        .segment-btn .ripple, .btn-tonal .ripple, .btn-icon .ripple {
+             background-color: rgba(0, 0, 0, 0.1);
         }
 
     </style>
@@ -335,15 +479,15 @@
                 <input type="password" id="apiKey" placeholder=" " required>
                 <label for="apiKey">Gemini API Key</label>
             </div>
-            <p style="font-size: 0.75rem; color: var(--md-sys-color-on-surface-variant); margin-top: -4px; margin-left: 14px;">
-                Your key is stored only in the install link.
+            <p style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant); margin-top: 4px; margin-left: 14px;">
+                Your key is stored locally in the install link only.
             </p>
         </section>
 
         <!-- Catalogs List -->
         <section>
-            <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                <h2 style="font-size: 1.375rem; font-weight: 400; margin: 0;">My Catalogs</h2>
+            <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h2 style="font: var(--md-sys-typescale-headline-small); margin: 0; color: var(--md-sys-color-on-surface);">My Catalogs</h2>
                 <button type="button" class="md-btn btn-tonal" onclick="addCatalog()">
                     <span class="material-icons-outlined">add</span> Add
                 </button>
@@ -355,55 +499,116 @@
 
         <!-- Options -->
         <section>
-             <label class="md-checkbox-wrapper">
-                <input type="checkbox" id="randomize" checked>
-                <span style="font-size: 1rem; color: var(--md-sys-color-on-surface);">Shuffle suggestion order</span>
-            </label>
+             <div class="switch-label-wrapper">
+                <span style="font: var(--md-sys-typescale-body-large); color: var(--md-sys-color-on-surface);">Shuffle suggestion order</span>
+                <label class="md-switch">
+                    <input type="checkbox" id="randomize" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <p style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant); margin-top: 4px;">
+                Randomizes the list of movies returned by Gemini to keep suggestions fresh.
+            </p>
         </section>
 
         <!-- Install Action -->
         <div class="install-section">
-            <button class="md-btn btn-filled" style="width: 100%; padding: 16px; font-size: 1.1rem;" onclick="install()">
+            <button class="md-btn btn-filled" style="width: 100%; height: 56px; font-size: 1.1rem;" onclick="install()">
                 <span class="material-icons-outlined">download</span>
                 Install Addon
             </button>
         </div>
     </div>
 
+    <!-- Snackbar -->
+    <div id="snackbar">Message goes here..</div>
+
     <script>
+        // Ripple Effect
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.getBoundingClientRect().left - radius}px`;
+            circle.style.top = `${event.clientY - button.getBoundingClientRect().top - radius}px`;
+            circle.classList.add("ripple");
+
+            const ripple = button.getElementsByClassName("ripple")[0];
+            if (ripple) {
+                ripple.remove();
+            }
+
+            button.appendChild(circle);
+        }
+
+        // Attach ripple to existing and future buttons dynamically via delegation or direct attach
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.md-btn') || e.target.closest('.segment-btn')) {
+                const btn = e.target.closest('.md-btn') || e.target.closest('.segment-btn');
+                // Manually trigger ripple logic if needed, but easier to just attach onclick
+                // For simplicity in this script, we'll attach on creation
+            }
+        });
+
+        // Snackbar Logic
+        function showSnackbar(message) {
+            var x = document.getElementById("snackbar");
+            x.textContent = message;
+            x.className = "show";
+            setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+        }
+
+        // Logic
         function createCatalogElement(type = 'custom', value = '') {
             const div = document.createElement('div');
             div.className = 'catalog-item';
 
-            // Generate unique ID for labels
             const uniqueId = 'input-' + Math.random().toString(36).substr(2, 9);
+            const isCustom = type === 'custom';
 
             div.innerHTML = `
                 <div class="catalog-header">
-                    <div class="select-wrapper" style="flex: 1; margin-right: 12px;">
-                        <div class="md-field" style="margin:0;">
-                            <select class="type-select" onchange="updatePlaceholder(this)">
-                                <option value="custom" ${type === 'custom' ? 'selected' : ''}>Custom Prompt</option>
-                                <option value="watched" ${type === 'watched' ? 'selected' : ''}>Because you watched...</option>
-                            </select>
-                        </div>
+                    <div class="segmented-btn-group">
+                        <button type="button" class="segment-btn ${isCustom ? 'selected' : ''}" onclick="selectSegment(this, 'custom')">Custom</button>
+                        <button type="button" class="segment-btn ${!isCustom ? 'selected' : ''}" onclick="selectSegment(this, 'watched')">Watched</button>
                     </div>
-                    <button type="button" class="md-btn btn-text-error" onclick="removeCatalog(this)" aria-label="Remove Catalog">
+                    <button type="button" class="md-btn btn-icon error" onclick="removeCatalog(this)" aria-label="Remove Catalog">
                         <span class="material-icons-outlined">delete</span>
                     </button>
                 </div>
+
+                <input type="hidden" class="type-value" value="${type}">
+
                 <div class="md-field" style="margin:0;">
                     <input type="text" class="value-input" id="${uniqueId}" placeholder=" " value="${value}">
-                    <label for="${uniqueId}" class="dynamic-label">Prompt (e.g. "80s Horror")</label>
+                    <label for="${uniqueId}" class="dynamic-label">${isCustom ? 'Prompt (e.g. 80s Horror)' : 'Movie Title (e.g. The Matrix)'}</label>
                 </div>
             `;
+
+            // Attach ripple to new buttons
+            div.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', createRipple);
+            });
+
             return div;
         }
 
-        function updatePlaceholder(selectEl) {
-            const inputContainer = selectEl.closest('.catalog-item').querySelector('.value-input').parentElement;
-            const label = inputContainer.querySelector('label');
-            if (selectEl.value === 'watched') {
+        function selectSegment(btn, type) {
+            const group = btn.parentElement;
+            // Update UI
+            group.querySelectorAll('.segment-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            // Update Hidden Value
+            const item = group.closest('.catalog-item');
+            item.querySelector('.type-value').value = type;
+
+            // Update Label
+            const label = item.querySelector('.dynamic-label');
+            if (type === 'watched') {
                 label.textContent = "Movie Title (e.g. The Matrix)";
             } else {
                 label.textContent = "Prompt (e.g. 80s Horror)";
@@ -414,26 +619,29 @@
             const list = document.getElementById('catalogsList');
             const el = createCatalogElement(type, value);
             list.appendChild(el);
-            // Trigger placeholder update for initial state
-            updatePlaceholder(el.querySelector('select'));
+            showSnackbar("Catalog added");
         }
 
         function removeCatalog(btn) {
             const item = btn.closest('.catalog-item');
             item.classList.add('removing');
-            setTimeout(() => item.remove(), 300); // Match CSS animation duration
+            setTimeout(() => item.remove(), 300);
+            showSnackbar("Catalog removed");
         }
 
         // Initialize Defaults
         addCatalog('custom', 'Adventure movies with a twist');
         addCatalog('watched', 'Inception');
 
+        // Attach ripple to static buttons
+        document.querySelectorAll('.md-btn').forEach(btn => btn.addEventListener('click', createRipple));
+
         function install() {
             const apiKey = document.getElementById('apiKey').value;
             if (!apiKey) {
-                // Shake the input or show error
+                showSnackbar("Please enter your Gemini API Key");
                 const keyField = document.getElementById('apiKey');
-                keyField.parentElement.style.animation = "shake 0.5s";
+                keyField.parentElement.style.animation = "shake 0.5s"; // Keep shake for visual feedback too
                 setTimeout(() => keyField.parentElement.style.animation = "", 500);
                 keyField.focus();
                 return;
@@ -443,7 +651,7 @@
             const catalogs = [];
 
             document.querySelectorAll('#catalogsList .catalog-item').forEach((row, index) => {
-                const type = row.querySelector('.type-select').value;
+                const type = row.querySelector('.type-value').value;
                 const value = row.querySelector('.value-input').value;
                 if (!value) return;
 
@@ -463,7 +671,7 @@
             });
 
             if (catalogs.length === 0) {
-                alert('Please add at least one catalog');
+                showSnackbar("Please add at least one catalog");
                 return;
             }
 
@@ -473,17 +681,14 @@
                 randomize: randomize
             };
 
-            // Base64 encode with Unicode support
             const configStr = btoa(unescape(encodeURIComponent(JSON.stringify(config))));
             const currentHost = window.location.host;
-
-            // Stremio uses stremio:// protocol to install addons
             const stremioUrl = `stremio://${currentHost}/${configStr}/manifest.json`;
 
             window.location.href = stremioUrl;
         }
 
-        // Add shake animation style dynamically
+        // Keyframes for Shake
         const style = document.createElement('style');
         style.innerHTML = `
             @keyframes shake {
