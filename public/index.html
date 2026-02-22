@@ -4,73 +4,445 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stremio Suggestions Catalogues</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
     <style>
-        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background: #f0f0f0; }
-        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        h1 { text-align: center; color: #333; }
-        label { display: block; margin-top: 15px; font-weight: bold; }
-        input[type="text"], input[type="password"] { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-        .row { display: flex; gap: 10px; align-items: center; margin-bottom: 5px; }
-        button { cursor: pointer; padding: 10px 20px; border: none; border-radius: 4px; background: #007bff; color: white; font-size: 16px; margin-top: 20px; width: 100%; }
-        button:hover { background: #0056b3; }
-        .remove-btn { background: #dc3545; width: auto; margin-top: 0; padding: 5px 10px; font-size: 12px; }
-        .add-btn { background: #28a745; width: auto; margin-top: 10px; }
-        .checkbox-label { display: flex; align-items: center; gap: 10px; font-weight: normal; margin-top: 20px; }
-        input[type="checkbox"] { width: auto; margin: 0; }
+        :root {
+            /* Material 3 Color Tokens (approximate based on a Deep Purple seed) */
+            --md-sys-color-primary: #6750A4;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-primary-container: #EADDFF;
+            --md-sys-color-on-primary-container: #21005D;
+
+            --md-sys-color-secondary: #625B71;
+            --md-sys-color-on-secondary: #FFFFFF;
+            --md-sys-color-secondary-container: #E8DEF8;
+            --md-sys-color-on-secondary-container: #1D192B;
+
+            --md-sys-color-tertiary: #7D5260;
+            --md-sys-color-on-tertiary: #FFFFFF;
+            --md-sys-color-tertiary-container: #FFD8E4;
+            --md-sys-color-on-tertiary-container: #31111D;
+
+            --md-sys-color-error: #B3261E;
+            --md-sys-color-on-error: #FFFFFF;
+
+            --md-sys-color-background: #FFFBFE;
+            --md-sys-color-on-background: #1C1B1F;
+
+            --md-sys-color-surface: #FFFBFE;
+            --md-sys-color-on-surface: #1C1B1F;
+            --md-sys-color-surface-variant: #E7E0EC;
+            --md-sys-color-on-surface-variant: #49454F;
+            --md-sys-color-outline: #79747E;
+
+            /* Elevation & Shape */
+            --md-sys-shape-corner-extra-large: 28px;
+            --md-sys-shape-corner-large: 16px;
+            --md-sys-shape-corner-medium: 12px;
+            --md-sys-shape-corner-small: 8px;
+            --md-sys-elevation-1: 0 1px 2px rgba(0,0,0,0.3), 0 1px 3px 1px rgba(0,0,0,0.15);
+            --md-sys-elevation-2: 0 1px 2px rgba(0,0,0,0.3), 0 2px 6px 2px rgba(0,0,0,0.15);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --md-sys-color-primary: #D0BCFF;
+                --md-sys-color-on-primary: #381E72;
+                --md-sys-color-primary-container: #4F378B;
+                --md-sys-color-on-primary-container: #EADDFF;
+
+                --md-sys-color-secondary: #CCC2DC;
+                --md-sys-color-on-secondary: #332D41;
+
+                --md-sys-color-background: #1C1B1F;
+                --md-sys-color-on-background: #E6E1E5;
+
+                --md-sys-color-surface: #1C1B1F;
+                --md-sys-color-on-surface: #E6E1E5;
+                --md-sys-color-surface-variant: #49454F;
+                --md-sys-color-on-surface-variant: #CAC4D0;
+                --md-sys-color-outline: #938F99;
+            }
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--md-sys-color-background);
+            color: var(--md-sys-color-on-background);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 600px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 2.5rem; /* Display Large */
+            font-weight: 400;
+            margin: 0;
+            color: var(--md-sys-color-on-surface);
+            line-height: 3rem;
+        }
+
+        p.subtitle {
+            font-size: 1rem; /* Body Large */
+            color: var(--md-sys-color-on-surface-variant);
+            margin: 8px 0 0 0;
+            line-height: 1.5rem;
+        }
+
+        /* Text Field (Outlined) */
+        .md-field {
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .md-field input, .md-field select {
+            width: 100%;
+            padding: 16px;
+            background: transparent;
+            border: 1px solid var(--md-sys-color-outline);
+            border-radius: 4px; /* Small corner per M3 spec for fields */
+            color: var(--md-sys-color-on-surface);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+
+        .md-field input:focus, .md-field select:focus {
+            border-color: var(--md-sys-color-primary);
+            box-shadow: 0 0 0 1px var(--md-sys-color-primary); /* Focus ring */
+        }
+
+        .md-field label {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--md-sys-color-background);
+            padding: 0 4px;
+            color: var(--md-sys-color-on-surface-variant);
+            font-size: 1rem;
+            transition: all 0.2s ease-out;
+            pointer-events: none;
+        }
+
+        .md-field input:focus + label,
+        .md-field input:not(:placeholder-shown) + label,
+        .md-field select:focus + label,
+        .md-field select:not([value=""]) + label {
+            top: 0;
+            font-size: 0.75rem; /* Label Small */
+            color: var(--md-sys-color-primary);
+        }
+
+        /* Card Style for Catalogs List */
+        .catalog-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .catalog-item {
+            background-color: var(--md-sys-color-surface); /* Could also use surface-container-low */
+            border: 1px solid var(--md-sys-color-outline);
+            border-radius: var(--md-sys-shape-corner-medium);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            /* Animation */
+            animation: slideUpFade 0.3s cubic-bezier(0.2, 0.0, 0, 1.0);
+            transform-origin: top;
+        }
+
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .catalog-item.removing {
+            animation: collapseFade 0.3s cubic-bezier(0.2, 0.0, 0, 1.0) forwards;
+        }
+
+        @keyframes collapseFade {
+            to {
+                opacity: 0;
+                transform: scale(0.95);
+                margin-top: -100px; /* Hacky collapse */
+                padding: 0;
+                border: 0;
+            }
+        }
+
+        .catalog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .catalog-title {
+            font-weight: 500;
+            font-size: 1.1rem;
+            color: var(--md-sys-color-on-surface);
+        }
+
+        /* Buttons */
+        .md-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 24px;
+            border-radius: 100px; /* Full pill shape */
+            border: none;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+            font-size: 0.875rem; /* Label Large */
+            cursor: pointer;
+            transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s;
+            text-transform: uppercase; /* Optional, strict M3 uses sentence case usually but keeping stylistic choice */
+            letter-spacing: 0.1px;
+            gap: 8px;
+        }
+
+        .md-btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-filled {
+            background-color: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            box-shadow: var(--md-sys-elevation-1);
+        }
+
+        .btn-filled:hover {
+            box-shadow: var(--md-sys-elevation-2);
+            /* Darken slightly or add overlay */
+            filter: brightness(1.05);
+        }
+
+        .btn-tonal {
+            background-color: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+        }
+
+        .btn-tonal:hover {
+            background-color: var(--md-sys-color-secondary-container); /* Usually needs state layer */
+            filter: brightness(0.95);
+        }
+
+        .btn-text-error {
+            background: transparent;
+            color: var(--md-sys-color-error);
+            padding: 8px 16px;
+        }
+
+        .btn-text-error:hover {
+            background-color: rgba(179, 38, 30, 0.08); /* Error/8% */
+        }
+
+        /* FAB / Large Action */
+        .fab-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: -12px;
+        }
+
+        /* Checkbox */
+        .md-checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            user-select: none;
+            padding: 8px 0;
+        }
+
+        .md-checkbox-wrapper input {
+            accent-color: var(--md-sys-color-primary);
+            width: 20px;
+            height: 20px;
+        }
+
+        .install-section {
+            position: sticky;
+            bottom: 24px;
+            background: var(--md-sys-color-surface-variant); /* distinct background */
+            padding: 16px;
+            border-radius: var(--md-sys-shape-corner-large);
+            text-align: center;
+            box-shadow: var(--md-sys-elevation-2);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        /* Helper for select dropdown arrow */
+        .select-wrapper {
+            position: relative;
+        }
+        .select-wrapper::after {
+            content: 'arrow_drop_down';
+            font-family: 'Material Icons Outlined';
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Stremio Suggestions Catalogues</h1>
-        <p>Configure your AI-powered movie suggestions.</p>
 
-        <label for="apiKey">Gemini API Key</label>
-        <input type="password" id="apiKey" placeholder="Enter your Gemini API Key">
+    <div class="app-container">
+        <header>
+            <h1>Suggestions Catalogues</h1>
+            <p class="subtitle">Curate your Stremio experience with AI-powered movie lists.</p>
+        </header>
 
-        <label>Catalogs</label>
-        <div id="catalogsList">
-            <!-- Dynamic list of catalogs -->
+        <!-- API Key Section -->
+        <section>
+            <div class="md-field">
+                <input type="password" id="apiKey" placeholder=" " required>
+                <label for="apiKey">Gemini API Key</label>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--md-sys-color-on-surface-variant); margin-top: -4px; margin-left: 14px;">
+                Your key is stored only in the install link.
+            </p>
+        </section>
+
+        <!-- Catalogs List -->
+        <section>
+            <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h2 style="font-size: 1.375rem; font-weight: 400; margin: 0;">My Catalogs</h2>
+                <button type="button" class="md-btn btn-tonal" onclick="addCatalog()">
+                    <span class="material-icons-outlined">add</span> Add
+                </button>
+            </div>
+            <div id="catalogsList" class="catalog-list">
+                <!-- Dynamic Items -->
+            </div>
+        </section>
+
+        <!-- Options -->
+        <section>
+             <label class="md-checkbox-wrapper">
+                <input type="checkbox" id="randomize" checked>
+                <span style="font-size: 1rem; color: var(--md-sys-color-on-surface);">Shuffle suggestion order</span>
+            </label>
+        </section>
+
+        <!-- Install Action -->
+        <div class="install-section">
+            <button class="md-btn btn-filled" style="width: 100%; padding: 16px; font-size: 1.1rem;" onclick="install()">
+                <span class="material-icons-outlined">download</span>
+                Install Addon
+            </button>
         </div>
-        <button type="button" class="add-btn" onclick="addCatalog()">+ Add Catalog</button>
-
-        <label class="checkbox-label">
-            <input type="checkbox" id="randomize" checked>
-            Randomize suggestions order
-        </label>
-
-        <button onclick="install()">Install Addon</button>
     </div>
 
     <script>
-        function addCatalog(type = 'custom', value = '') {
+        function createCatalogElement(type = 'custom', value = '') {
             const div = document.createElement('div');
-            div.className = 'row';
+            div.className = 'catalog-item';
+
+            // Generate unique ID for labels
+            const uniqueId = 'input-' + Math.random().toString(36).substr(2, 9);
+
             div.innerHTML = `
-                <select class="type-select">
-                    <option value="custom" ${type === 'custom' ? 'selected' : ''}>Custom Prompt</option>
-                    <option value="watched" ${type === 'watched' ? 'selected' : ''}>Because you watched...</option>
-                </select>
-                <input type="text" class="value-input" placeholder="e.g. 'Cyberpunk movies' or 'Inception'" value="${value}">
-                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>
+                <div class="catalog-header">
+                    <div class="select-wrapper" style="flex: 1; margin-right: 12px;">
+                        <div class="md-field" style="margin:0;">
+                            <select class="type-select" onchange="updatePlaceholder(this)">
+                                <option value="custom" ${type === 'custom' ? 'selected' : ''}>Custom Prompt</option>
+                                <option value="watched" ${type === 'watched' ? 'selected' : ''}>Because you watched...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="button" class="md-btn btn-text-error" onclick="removeCatalog(this)" aria-label="Remove Catalog">
+                        <span class="material-icons-outlined">delete</span>
+                    </button>
+                </div>
+                <div class="md-field" style="margin:0;">
+                    <input type="text" class="value-input" id="${uniqueId}" placeholder=" " value="${value}">
+                    <label for="${uniqueId}" class="dynamic-label">Prompt (e.g. "80s Horror")</label>
+                </div>
             `;
-            document.getElementById('catalogsList').appendChild(div);
+            return div;
         }
 
-        // Add some defaults
+        function updatePlaceholder(selectEl) {
+            const inputContainer = selectEl.closest('.catalog-item').querySelector('.value-input').parentElement;
+            const label = inputContainer.querySelector('label');
+            if (selectEl.value === 'watched') {
+                label.textContent = "Movie Title (e.g. The Matrix)";
+            } else {
+                label.textContent = "Prompt (e.g. 80s Horror)";
+            }
+        }
+
+        function addCatalog(type, value) {
+            const list = document.getElementById('catalogsList');
+            const el = createCatalogElement(type, value);
+            list.appendChild(el);
+            // Trigger placeholder update for initial state
+            updatePlaceholder(el.querySelector('select'));
+        }
+
+        function removeCatalog(btn) {
+            const item = btn.closest('.catalog-item');
+            item.classList.add('removing');
+            setTimeout(() => item.remove(), 300); // Match CSS animation duration
+        }
+
+        // Initialize Defaults
         addCatalog('custom', 'Adventure movies with a twist');
-        addCatalog('watched', 'The Matrix');
+        addCatalog('watched', 'Inception');
 
         function install() {
             const apiKey = document.getElementById('apiKey').value;
             if (!apiKey) {
-                alert('Please enter your Gemini API Key');
+                // Shake the input or show error
+                const keyField = document.getElementById('apiKey');
+                keyField.parentElement.style.animation = "shake 0.5s";
+                setTimeout(() => keyField.parentElement.style.animation = "", 500);
+                keyField.focus();
                 return;
             }
 
             const randomize = document.getElementById('randomize').checked;
             const catalogs = [];
 
-            document.querySelectorAll('#catalogsList .row').forEach((row, index) => {
+            document.querySelectorAll('#catalogsList .catalog-item').forEach((row, index) => {
                 const type = row.querySelector('.type-select').value;
                 const value = row.querySelector('.value-input').value;
                 if (!value) return;
@@ -110,6 +482,19 @@
 
             window.location.href = stremioUrl;
         }
+
+        // Add shake animation style dynamically
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes shake {
+                0% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                50% { transform: translateX(5px); }
+                75% { transform: translateX(-5px); }
+                100% { transform: translateX(0); }
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 </body>
 </html>
